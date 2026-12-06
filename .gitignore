@@ -49,3 +49,9 @@ release-artifacts/
 
 # Orchestry state
 .orchestry
+
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+.DS_Store
