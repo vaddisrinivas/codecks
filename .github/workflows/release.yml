@@ -31,7 +31,7 @@ jobs:
       CODECKS_RELEASE_STORE_PASSWORD: ${{ secrets.CODECKS_RELEASE_STORE_PASSWORD }}
       CODECKS_RELEASE_KEY_PASSWORD: ${{ secrets.CODECKS_RELEASE_KEY_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           ref: refs/tags/${{ inputs.tag || github.ref_name }}
@@ -49,7 +49,7 @@ jobs:
             "$(git rev-list -n 1 "refs/tags/$RELEASE_TAG")"
           git fetch origin main
           git merge-base --is-ancestor HEAD origin/main
-      - uses: actions/setup-java@v6.1.0
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
           java-version: "17"
@@ -138,7 +138,7 @@ jobs:
           cd release-candidate
           sha256sum -c SHA256SUMS.txt
       - name: Archive signed release emulator results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: codecks-signed-release-emulator-results
@@ -148,7 +148,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
       - name: Upload release candidate
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: codecks-release-candidate
           path: |
@@ -166,7 +166,7 @@ jobs:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           ref: refs/tags/${{ inputs.tag || github.ref_name }}
@@ -177,7 +177,7 @@ jobs:
           git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"
           test "$(git rev-parse HEAD)" = \
             "$(git rev-list -n 1 "refs/tags/$RELEASE_TAG")"
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: codecks-release-candidate
           path: release-candidate
